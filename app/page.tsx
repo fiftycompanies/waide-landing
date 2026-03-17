@@ -1,8 +1,9 @@
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import Hero from "@/components/home/Hero";
-import PainPoints from "@/components/home/PainPoints";
-import Solution from "@/components/home/Solution";
+import Services from "@/components/home/Services";
+import ComingSoon from "@/components/home/ComingSoon";
+import BlogComparison from "@/components/home/BlogComparison";
 import Process from "@/components/home/Process";
 import Templates from "@/components/home/Templates";
 import Pricing from "@/components/home/Pricing";
@@ -15,8 +16,9 @@ export default function Home() {
       <Navbar />
       <main>
         <Hero />
-        <PainPoints />
-        <Solution />
+        <Services />
+        <ComingSoon />
+        <BlogComparison />
         <Process />
         <Templates />
         <Pricing />

@@ -23,6 +23,13 @@ const itemVariants = {
   },
 };
 
+const stats = [
+  "20+ 인테리어 업체 분석 완료",
+  "올인원 홈페이지 + 브랜드 + 블로그",
+  "2주 평균 제작 기간",
+  "100% 모바일 반응형",
+];
+
 export default function Hero() {
   const handleScroll = (href: string) => {
     const el = document.querySelector(href);
@@ -108,10 +115,10 @@ export default function Hero() {
           variants={itemVariants}
           className="mt-8 text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-extrabold text-white leading-tight tracking-tight"
         >
-          당신의 인테리어 실력,
+          사장님 업체,
           <br />
-          <span className="bg-gradient-to-r from-accent via-blue-400 to-secondary bg-clip-text text-transparent">
-            이제 홈페이지가 증명합니다
+          <span className="bg-gradient-to-r from-accent via-blue-400 to-secondary bg-clip-text text-transparent italic">
+            검색하면 나오긴 하나요?
           </span>
         </motion.h1>
 
@@ -120,10 +127,26 @@ export default function Hero() {
           variants={itemVariants}
           className="mt-6 text-lg sm:text-xl text-white/60 max-w-2xl mx-auto leading-relaxed"
         >
-          AI가 만드는 전문 인테리어 홈페이지.
+          홈페이지 하나면 네이버·구글·AI 검색까지 전부 노출됩니다.
           <br className="hidden sm:block" />
-          시공사례, 블로그, SEO까지 자동으로.
+          프리미엄 홈페이지 제작부터 브랜드 디자인까지.
         </motion.p>
+
+        {/* Stat badges */}
+        <motion.div
+          variants={itemVariants}
+          className="mt-10 flex flex-wrap items-center justify-center gap-3"
+        >
+          {stats.map((stat, index) => (
+            <span
+              key={index}
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/[0.06] border border-white/[0.1] text-white/70 text-sm font-medium backdrop-blur-sm"
+            >
+              <span className="w-1.5 h-1.5 rounded-full bg-secondary flex-shrink-0" />
+              {stat}
+            </span>
+          ))}
+        </motion.div>
 
         {/* CTA Buttons */}
         <motion.div
@@ -134,33 +157,14 @@ export default function Hero() {
             onClick={() => handleScroll("#contact")}
             className="w-full sm:w-auto px-8 py-4 rounded-xl bg-accent text-white font-semibold text-base hover:bg-accent-hover transition-all duration-200 shadow-lg shadow-accent/25 hover:shadow-xl hover:shadow-accent/30 hover:-translate-y-0.5"
           >
-            무료 상담 신청
+            상담 신청 &rarr;
           </button>
           <button
             onClick={() => handleScroll("#service")}
             className="w-full sm:w-auto px-8 py-4 rounded-xl bg-transparent text-white font-semibold text-base border border-white/20 hover:border-white/40 hover:bg-white/5 transition-all duration-200"
           >
-            서비스 자세히 보기
+            서비스 알아보기
           </button>
-        </motion.div>
-
-        {/* Trust indicators */}
-        <motion.div
-          variants={itemVariants}
-          className="mt-16 flex flex-wrap items-center justify-center gap-8 text-white/30 text-sm"
-        >
-          <div className="flex items-center gap-2">
-            <span className="w-1.5 h-1.5 rounded-full bg-secondary" />
-            <span>설치비 무료</span>
-          </div>
-          <div className="flex items-center gap-2">
-            <span className="w-1.5 h-1.5 rounded-full bg-secondary" />
-            <span>3일 내 제작</span>
-          </div>
-          <div className="flex items-center gap-2">
-            <span className="w-1.5 h-1.5 rounded-full bg-secondary" />
-            <span>계약 기간 없음</span>
-          </div>
         </motion.div>
       </motion.div>
 
@@ -172,7 +176,7 @@ export default function Hero() {
         className="absolute bottom-8 left-1/2 -translate-x-1/2 z-10"
       >
         <motion.button
-          onClick={() => handleScroll("#pain-points")}
+          onClick={() => handleScroll("#service")}
           animate={{ y: [0, 8, 0] }}
           transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
           className="flex flex-col items-center gap-2 text-white/30 hover:text-white/50 transition-colors"

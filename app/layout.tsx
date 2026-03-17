@@ -2,20 +2,21 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "와이드(WAIDE) - 인테리어 업체 전용 AI 홈페이지 서비스",
+  title: "와이드와일드(WIDEWILD) - 인테리어 업체 전용 홈페이지·블로그·브랜드 서비스",
   description:
-    "AI가 만드는 전문 인테리어 홈페이지. 시공사례, 블로그, SEO까지 자동으로. 월 99,000원부터 시작하세요.",
+    "프리미엄 홈페이지 제작부터 블로그 포스팅, 브랜드 디자인까지. 사장님은 시공 사진만 보내주시면 됩니다.",
   keywords: [
     "인테리어 홈페이지",
     "인테리어 업체 홈페이지",
-    "AI 홈페이지",
-    "시공사례 포트폴리오",
+    "인테리어 블로그",
+    "인테리어 브랜드 디자인",
     "인테리어 SEO",
+    "홈페이지 제작",
   ],
   openGraph: {
-    title: "와이드(WAIDE) - 인테리어 업체 전용 AI 홈페이지 서비스",
+    title: "와이드와일드(WIDEWILD) - 인테리어 업체 전용 홈페이지·블로그·브랜드 서비스",
     description:
-      "AI가 만드는 전문 인테리어 홈페이지. 시공사례, 블로그, SEO까지 자동으로.",
+      "프리미엄 홈페이지 제작부터 블로그 포스팅, 브랜드 디자인까지. 사장님은 시공 사진만 보내주시면 됩니다.",
     type: "website",
     locale: "ko_KR",
   },

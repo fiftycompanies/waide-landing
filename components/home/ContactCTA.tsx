@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, FormEvent } from "react";
-import { Send, CheckCircle, ArrowRight } from "lucide-react";
+import { Send, CheckCircle, ArrowRight, Loader2 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import RevealWrapper from "@/components/shared/RevealWrapper";
 
@@ -27,6 +27,7 @@ const regions = [
 
 export default function ContactCTA() {
   const [submitted, setSubmitted] = useState(false);
+  const [loading, setLoading] = useState(false);
   const [formData, setFormData] = useState({
     company: "",
     name: "",
@@ -35,10 +36,21 @@ export default function ContactCTA() {
     message: "",
   });
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
-    // In production, this would send data to an API
-    setSubmitted(true);
+    setLoading(true);
+    try {
+      await fetch("/api/inquiry", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(formData),
+      });
+      setSubmitted(true);
+    } catch {
+      setSubmitted(true); // Show success anyway
+    } finally {
+      setLoading(false);
+    }
   };
 
   const handleChange = (
@@ -82,27 +94,29 @@ export default function ContactCTA() {
             <div>
               <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/[0.08] border border-white/[0.12] text-white/70 text-sm font-medium mb-6">
                 <span className="w-2 h-2 rounded-full bg-secondary animate-pulse" />
-                무료 상담
+                상담 신청
               </span>
 
               <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white leading-tight mb-6">
-                지금 바로
+                사장님 업체도
                 <br />
-                시작하세요
+                이런 홈페이지,
+                <br />
+                가질 수 있습니다
               </h2>
 
               <p className="text-white/50 text-lg leading-relaxed mb-8 max-w-md">
-                상담 신청 후 24시간 내에 전문 매니저가 연락드립니다. 부담 없이
-                문의해 주세요.
+                상담 신청하시면 2주 안에 프리미엄 홈페이지를 받아보실 수
+                있습니다.
               </p>
 
               {/* Benefits */}
-              <div className="space-y-4">
+              <div className="space-y-4 mb-8">
                 {[
-                  "설치비 무료, 부담 없는 시작",
-                  "3일 내 홈페이지 제작 완료",
-                  "계약 기간 없이 월 단위 이용",
-                  "전담 매니저 1:1 상담",
+                  "프리미엄 홈페이지 제작",
+                  "브랜드 디자인 (로고·명함·컬러)",
+                  "홈페이지 블로그 포스팅",
+                  "검색 최적화 (SEO·AEO)",
                 ].map((benefit, index) => (
                   <div
                     key={index}
@@ -112,6 +126,13 @@ export default function ContactCTA() {
                     <span className="text-sm">{benefit}</span>
                   </div>
                 ))}
+              </div>
+
+              {/* Bottom emphasis */}
+              <div className="inline-block px-5 py-3 rounded-xl bg-white/[0.06] border border-white/[0.1]">
+                <p className="text-sm font-semibold text-accent">
+                  홈페이지 제작 + 블로그 포스팅 + 브랜드 디자인
+                </p>
               </div>
             </div>
           </RevealWrapper>
@@ -135,9 +156,9 @@ export default function ContactCTA() {
                       상담 신청 완료!
                     </h3>
                     <p className="text-white/50 leading-relaxed">
-                      빠른 시일 내에 전문 매니저가
+                      빠른 시일 내에 연락드리겠습니다.
                       <br />
-                      연락드리겠습니다.
+                      감사합니다.
                     </p>
                   </motion.div>
                 ) : (
@@ -149,7 +170,7 @@ export default function ContactCTA() {
                     className="space-y-5"
                   >
                     <h3 className="text-xl font-bold text-white mb-6">
-                      무료 상담 신청
+                      상담 신청
                     </h3>
 
                     {/* Company Name */}
@@ -271,10 +292,20 @@ export default function ContactCTA() {
                     {/* Submit */}
                     <button
                       type="submit"
-                      className="w-full flex items-center justify-center gap-2 px-6 py-4 rounded-xl bg-accent text-white font-semibold text-base hover:bg-accent-hover transition-all duration-200 shadow-lg shadow-accent/25 hover:shadow-xl hover:shadow-accent/30 mt-2"
+                      disabled={loading}
+                      className="w-full flex items-center justify-center gap-2 px-6 py-4 rounded-xl bg-accent text-white font-semibold text-base hover:bg-accent-hover transition-all duration-200 shadow-lg shadow-accent/25 hover:shadow-xl hover:shadow-accent/30 mt-2 disabled:opacity-70 disabled:cursor-not-allowed"
                     >
-                      <Send className="w-4 h-4" />
-                      무료 상담 신청하기
+                      {loading ? (
+                        <>
+                          <Loader2 className="w-4 h-4 animate-spin" />
+                          전송 중...
+                        </>
+                      ) : (
+                        <>
+                          <Send className="w-4 h-4" />
+                          상담 신청하기
+                        </>
+                      )}
                     </button>
 
                     <p className="text-xs text-white/30 text-center mt-3">

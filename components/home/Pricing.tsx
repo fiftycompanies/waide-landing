@@ -1,48 +1,48 @@
 "use client";
 
-import { Check, Star } from "lucide-react";
+import { Check, Minus, Star } from "lucide-react";
 import RevealWrapper from "@/components/shared/RevealWrapper";
 
 const plans = [
   {
-    name: "스타터",
-    price: "99,000",
-    period: "월",
-    description: "처음 시작하는 인테리어 업체를 위한 기본 플랜",
-    popular: false,
-    features: [
-      { text: "기본 홈페이지 제작", included: true },
-      { text: "시공사례 포트폴리오", included: true },
-      { text: "월 4회 블로그 자동 발행", included: true },
-      { text: "기본 SEO 설정", included: true },
-      { text: "상담 접수 폼", included: true },
-      { text: "모바일 반응형", included: true },
-      { text: "SEO 월간 리포트", included: false },
-      { text: "커스텀 도메인 연결", included: false },
-      { text: "프리미엄 템플릿", included: false },
-    ],
-    cta: "스타터 시작하기",
-    gradient: "from-slate-600 to-slate-700",
-  },
-  {
-    name: "프로",
-    price: "199,000",
-    period: "월",
-    description: "적극적인 온라인 마케팅을 원하는 업체를 위한 프리미엄 플랜",
+    name: "올인원 패키지",
+    price: "16만",
+    priceDetail: "월",
+    priceSub: "블로그 8회 포함",
+    description: "홈페이지 + 브랜드 + 블로그 전부 포함",
     popular: true,
     features: [
-      { text: "프리미엄 템플릿 선택", included: true },
-      { text: "시공사례 포트폴리오", included: true },
-      { text: "월 8회 블로그 자동 발행", included: true },
-      { text: "고급 SEO 최적화", included: true },
-      { text: "실시간 카카오톡 알림", included: true },
-      { text: "모바일 반응형", included: true },
-      { text: "SEO 월간 리포트", included: true },
-      { text: "커스텀 도메인 연결", included: true },
-      { text: "전담 매니저 배정", included: true },
+      { text: "프리미엄 홈페이지 제작", included: true },
+      { text: "브랜드 디자인 (로고·명함·컬러)", included: true },
+      { text: "홈페이지 블로그 포스팅 월 8회", included: true },
+      { text: "SEO·AEO 검색 최적화", included: true },
+      { text: "모바일 반응형 100%", included: true },
+      { text: "견적 신청 폼·카카오톡 연동", included: true },
     ],
-    cta: "프로 시작하기",
+    note: "블로그 포스팅 건당 2만원 x 월 8회 = 월 16만원. 사장님은 시공 사진만 보내주시면 글은 저희가 전부 씁니다.",
+    noteType: "info" as const,
+    cta: "상담 신청하기",
     gradient: "from-accent to-blue-600",
+  },
+  {
+    name: "홈페이지만 구매",
+    price: "30만",
+    priceDetail: "",
+    priceSub: "일시불",
+    description: "홈페이지 + 브랜드 디자인만 포함",
+    popular: false,
+    features: [
+      { text: "프리미엄 홈페이지 제작", included: true },
+      { text: "브랜드 디자인 (로고·명함·컬러)", included: true },
+      { text: "블로그 포스팅 미포함", included: false },
+      { text: "SEO·AEO 최적화 미포함", included: false },
+      { text: "모바일 반응형 100%", included: true },
+      { text: "견적 신청 폼·카카오톡 연동", included: true },
+    ],
+    note: "블로그 1개월 진행 후 중단 시 -> 홈페이지 30만원 구매 필수. 미구매 시 홈페이지 삭제",
+    noteType: "warning" as const,
+    cta: "상담 신청하기",
+    gradient: "from-slate-600 to-slate-700",
   },
 ];
 
@@ -58,14 +58,11 @@ export default function Pricing() {
         {/* Header */}
         <RevealWrapper className="text-center mb-16 lg:mb-20">
           <span className="inline-block px-4 py-1.5 rounded-full bg-emerald-50 text-emerald-600 text-sm font-medium mb-4">
-            합리적인 가격
+            가격 안내
           </span>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-primary leading-tight">
-            합리적인 요금제
+            투명한 가격, 숨김 없이
           </h2>
-          <p className="mt-4 text-text-secondary text-lg max-w-xl mx-auto">
-            설치비 없이, 월 구독으로 시작하세요. 언제든 해지 가능합니다.
-          </p>
         </RevealWrapper>
 
         {/* Pricing Cards */}
@@ -84,7 +81,7 @@ export default function Pricing() {
                   <div className="absolute -top-4 left-1/2 -translate-x-1/2">
                     <div className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-accent text-white text-sm font-semibold shadow-lg shadow-accent/30">
                       <Star className="w-3.5 h-3.5 fill-white" />
-                      가장 인기
+                      BEST
                     </div>
                   </div>
                 )}
@@ -98,16 +95,18 @@ export default function Pricing() {
                     {plan.description}
                   </p>
                   <div className="flex items-baseline gap-1">
-                    <span className="text-sm text-text-muted">
-                      {plan.period}
-                    </span>
+                    {plan.priceDetail && (
+                      <span className="text-sm text-text-muted">
+                        {plan.priceDetail}
+                      </span>
+                    )}
                     <span className="text-4xl lg:text-5xl font-extrabold text-primary">
                       {plan.price}
                     </span>
                     <span className="text-lg text-text-muted">원</span>
                   </div>
                   <p className="text-xs text-text-muted mt-2">
-                    VAT 별도 | 설치비 무료
+                    {plan.priceSub}
                   </p>
                 </div>
 
@@ -122,19 +121,17 @@ export default function Pricing() {
                             : "bg-slate-100"
                         }`}
                       >
-                        <Check
-                          className={`w-3 h-3 ${
-                            feature.included
-                              ? "text-secondary"
-                              : "text-slate-300"
-                          }`}
-                        />
+                        {feature.included ? (
+                          <Check className="w-3 h-3 text-secondary" />
+                        ) : (
+                          <Minus className="w-3 h-3 text-slate-300" />
+                        )}
                       </div>
                       <span
                         className={`text-sm ${
                           feature.included
                             ? "text-text-primary"
-                            : "text-text-muted line-through"
+                            : "text-text-muted"
                         }`}
                       >
                         {feature.text}
@@ -142,6 +139,19 @@ export default function Pricing() {
                     </li>
                   ))}
                 </ul>
+
+                {/* Note */}
+                {plan.note && (
+                  <div
+                    className={`p-4 rounded-xl text-xs leading-relaxed mb-6 ${
+                      plan.noteType === "warning"
+                        ? "bg-amber-50 text-amber-700 border border-amber-200"
+                        : "bg-accent/5 text-accent border border-accent/10"
+                    }`}
+                  >
+                    {plan.note}
+                  </div>
+                )}
 
                 {/* CTA */}
                 <button
@@ -158,13 +168,6 @@ export default function Pricing() {
             </RevealWrapper>
           ))}
         </div>
-
-        {/* Bottom note */}
-        <RevealWrapper delay={0.3}>
-          <p className="text-center text-sm text-text-muted mt-10">
-            모든 요금제에 SSL 보안 인증서, CDN, 호스팅이 포함되어 있습니다.
-          </p>
-        </RevealWrapper>
       </div>
     </section>
   );

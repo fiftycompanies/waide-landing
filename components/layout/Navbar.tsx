@@ -6,9 +6,10 @@ import { Menu, X } from "lucide-react";
 
 const navLinks = [
   { href: "#service", label: "서비스" },
-  { href: "#pricing", label: "요금" },
+  { href: "#why-blog", label: "왜 홈페이지 블로그?" },
+  { href: "#process", label: "진행 프로세스" },
+  { href: "#pricing", label: "가격" },
   { href: "#faq", label: "FAQ" },
-  { href: "#contact", label: "상담" },
 ];
 
 export default function Navbar() {
@@ -52,23 +53,19 @@ export default function Navbar() {
                 e.preventDefault();
                 window.scrollTo({ top: 0, behavior: "smooth" });
               }}
-              className="flex items-center gap-2"
+              className="flex items-center"
             >
               <span
-                className={`text-xl lg:text-2xl font-extrabold tracking-tight transition-colors duration-300 ${
-                  scrolled ? "text-primary" : "text-white"
-                }`}
+                className={`text-xl lg:text-2xl font-extrabold tracking-tight transition-colors duration-300`}
               >
-                WAIDE
-              </span>
-              <span
-                className={`hidden sm:inline-block text-xs font-medium px-2 py-0.5 rounded-full transition-all duration-300 ${
-                  scrolled
-                    ? "bg-accent/10 text-accent"
-                    : "bg-white/15 text-white/90"
-                }`}
-              >
-                와이드
+                <span className="text-accent">WIDE</span>
+                <span
+                  className={`${
+                    scrolled ? "text-primary" : "text-white"
+                  } transition-colors duration-300`}
+                >
+                  WILD
+                </span>
               </span>
             </a>
 
@@ -95,7 +92,7 @@ export default function Navbar() {
                     : "bg-white text-primary hover:bg-white/90"
                 }`}
               >
-                무료 상담
+                상담 신청
               </button>
             </div>
 
@@ -139,7 +136,7 @@ export default function Navbar() {
                 onClick={() => handleNavClick("#contact")}
                 className="block w-full mt-2 px-4 py-3 rounded-lg bg-accent text-white text-sm font-semibold text-center hover:bg-accent-hover transition-colors"
               >
-                무료 상담 신청
+                상담 신청
               </button>
             </div>
           </motion.div>
